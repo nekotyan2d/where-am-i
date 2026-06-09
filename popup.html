@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		:root {
+			--bg: #ffffff;
+			--text: #1a1a1a;
+			--text-secondary: #555;
+			--text-muted: #767676;
+			--text-faint: #767676;
+			--error: #b91c1c;
+			--btn-bg: #f0f0f0;
+			--btn-bg-hover: #e0e0e0;
+			--btn-text: #333;
+		}
+
+		@media (prefers-color-scheme: dark) {
+			:root {
+				--bg: #1e1e1e;
+				--text: #f0f0f0;
+				--text-secondary: #aaa;
+				--text-muted: #999;
+				--text-faint: #888;
+				--error: #f87171;
+				--btn-bg: #2e2e2e;
+				--btn-bg-hover: #3a3a3a;
+				--btn-text: #ddd;
+			}
+		}
+
+		body {
+			width: 220px;
+			padding: 20px 16px 16px;
+			font-family: system-ui, sans-serif;
+			background: var(--bg);
+			color: var(--text);
+		}
+
+		#flag {
+			display: block;
+			width: 80px;
+			height: auto;
+			margin: 0 auto 14px;
+			border-radius: 8px;
+			box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+		}
+
+		#flag.hidden {
+			display: none;
+		}
+
+		#country {
+			font-size: 16px;
+			font-weight: 600;
+			text-align: center;
+		}
+
+		#country-code {
+			font-size: 12px;
+			color: var(--text-muted);
+			text-align: center;
+			margin-top: 2px;
+		}
+
+		#ip {
+			font-size: 12px;
+			color: var(--text-secondary);
+			text-align: center;
+			margin-top: 6px;
+			font-family: monospace;
+		}
+
+		#last-updated {
+			font-size: 10px;
+			color: var(--text-faint);
+			text-align: center;
+			margin-top: 8px;
+		}
+
+		#error {
+			font-size: 12px;
+			color: var(--error);
+			text-align: center;
+			margin-top: 8px;
+		}
+
+		#refresh {
+			display: block;
+			width: 100%;
+			margin-top: 14px;
+			padding: 7px 0;
+			background: var(--btn-bg);
+			border: none;
+			border-radius: 16px;
+			font-size: 13px;
+			cursor: pointer;
+			color: var(--btn-text);
+		}
+
+		#refresh:hover {
+			background: var(--btn-bg-hover);
+		}
+
+		#refresh:disabled {
+			opacity: 0.5;
+			cursor: default;
+		}
+	</style>
+</head>
+
+<body>
+	<img id="flag" class="hidden" alt="Country flag">
+	<div id="country">Loading...</div>
+	<div id="country-code"></div>
+	<div id="ip"></div>
+	<div id="last-updated"></div>
+	<div id="error"></div>
+	<button id="refresh">Refresh</button>
+	<script src="popup.js"></script>
+</body>
+
+</html>

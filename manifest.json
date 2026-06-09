@@ -1,0 +1,15 @@
+{
+    "manifest_version": 3,
+    "name": "Where Am I",
+    "version": "1.0.0",
+    "description": "Shows your current country flag based on IP geolocation",
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_title": "Where Am I?",
+        "default_popup": "popup.html"
+    },
+    "permissions": ["alarms", "storage"],
+    "host_permissions": ["https://freeipapi.com/*", "https://flagcdn.com/*"]
+}
